@@ -6,13 +6,15 @@
 
 `event.create(id, type)` 的第二个参数仅接受以下五个值:
 
-| 类型                                | builder                    | 源码文件                                                                                                                         |
-| ----------------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `steam_letters:boiler`              | `BoilerBuilder`            | [BoilerBuilder.java](../src/main/java/dev/celestiacraft/steam_letters/compat/kubejs/builder/BoilerBuilder.java)                  |
-| `steam_letters:solar`               | `SolarBoilerBuilder`       | [SolarBoilerBuilder](../src/main/java/dev/celestiacraft/steam_letters/compat/kubejs/builder/SolarBoilerBuilder.java)             |
-| `steam_letters:solid_burner`        | `SolidBurnerBuilder`       | [SolidBurnerBuilder](../src/main/java/dev/celestiacraft/steam_letters/compat/kubejs/builder/SolidBurnerBuilder.java)             |
-| `steam_letters:fluid_burner`        | `FluidBurnerBuilder`       | [FluidBurnerBuilder](../src/main/java/dev/celestiacraft/steam_letters/compat/kubejs/builder/FluidBurnerBuilder.java)             |
-| `steam_letters:engine_and_flywheel` | `SteamEngineDeviceBuilder` | [SteamEngineDeviceBuilder](../src/main/java/dev/celestiacraft/steam_letters/compat/kubejs/builder/SteamEngineDeviceBuilder.java) |
+| 类型                                | builder                    | 源码文件                        |
+| ----------------------------------- | -------------------------- | ------------------------------- |
+| `steam_letters:boiler`              | `BoilerBuilder`            | `BoilerBuilder.java`            |
+| `steam_letters:solar`               | `SolarBoilerBuilder`       | `SolarBoilerBuilder.java`       |
+| `steam_letters:solid_burner`        | `SolidBurnerBuilder`       | `SolidBurnerBuilder.java`       |
+| `steam_letters:fluid_burner`        | `FluidBurnerBuilder`       | `FluidBurnerBuilder.java`       |
+| `steam_letters:engine_and_flywheel` | `SteamEngineDeviceBuilder` | `SteamEngineDeviceBuilder.java` |
+
+各列源码位于 [compat/kubejs/builder](https://github.com/Qi-Month/Create-Steam-Letters/tree/main/src/main/java/dev/celestiacraft/steam_letters/compat/kubejs/builder).
 
 五个 builder 均继承 `DeviceBuilder`, 因此通用方法在各类型上基本一致.
 

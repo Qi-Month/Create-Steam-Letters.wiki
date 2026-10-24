@@ -6,6 +6,7 @@
 
 - [KubeJS 集成](KubeJS) -- 以脚本注册蒸汽设备, 含操作步骤与完整示例
 - [KubeJS API 参考](KubeJS-API) -- 类型, 方法, 参数, 贴图与标签清单
+- [Java 集成](Java) -- 以 Java 接入蒸汽存储, 并行加工与热源, 含接口契约与示例
 - [模组说明](https://github.com/Qi-Month/Create-Steam-Letters/blob/main/README.md) -- 内容概览, 安装, 配置项, Java 侧开发
 
 ## 入门

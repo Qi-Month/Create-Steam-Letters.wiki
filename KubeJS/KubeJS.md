@@ -46,7 +46,7 @@ kubejs/assets/mypack/textures/block/steam/boiler/titanium/top.png
 
 放置后按 F3 + T 重载资源, 无需重启游戏.
 
-底面使用模组自带贴图, 无需提供. 其余四类所需贴图较多, 完整清单见 [API 参考的贴图清单](KubeJS-API.md#各族贴图清单).
+底面使用模组自带贴图, 无需提供. 其余四类所需贴图较多, 完整清单见 [API 参考的贴图清单](KubeJS-API#各族贴图清单).
 
 ## 3. 数值
 
@@ -170,6 +170,6 @@ steam_letters: {
 - **显示为紫黑格**: 贴图路径使用的是材质`.material()`命名空间, 而非方块 id
 - **配置文件中没有这些设备**: 脚本设备不写入 toml, 数值由脚本决定
 
-完整方法列表与参数默认值见 [KubeJS API 参考](KubeJS-API). 以 Java 实现设备见 [模组说明](https://github.com/Qi-Month/Create-Steam-Letters/blob/main/README.md).
+完整方法列表与参数默认值见 [KubeJS API 参考](KubeJS-API). 以 Java 实现设备见 [Java 集成](Java).
 
 [返回首页](Home)
