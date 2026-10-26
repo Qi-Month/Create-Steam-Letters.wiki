@@ -94,10 +94,13 @@
 
 ## 燃料配方
 
-两种类型均为 Create 的 processing recipe 格式, 键只有 `fuel` 与 `time`:
+两种类型均为 Create 的 processing recipe 格式, 键为 `fuel`、`time` 与可选的 `superheated`:
 
 - `steam_letters:solid_fuel`: `fuel` 为物品或物品标签
 - `steam_letters:fluid_fuel`: `fuel` 为流体或流体标签
+- `superheated`: 布尔, 缺省 `false`. 为 `true` 时这份燃料被标记为过热燃料
+
+过热燃料点燃后, 燃烧室的热量上限提高并在到达原上限之前升得更快; 此时正上方的锅炉不再生产普通蒸汽, 改为生产过热蒸汽. 完整规则见 "蒸汽训练词" 的 "燃烧室与锅炉" 一节, 可调项见配置文件 `nebula/steam_letters/common.toml`.
 
 脚本中的写法:
 
@@ -108,8 +111,13 @@ ServerEvents.recipes((event) => {
 	steam_letters.solid_fuel("minecraft:coal", 200)
 	steam_letters.solid_fuel("#minecraft:coals", 100) // 标签
 	steam_letters.fluid_fuel("#forge:lava", 600) // 标签
+
+	steam_letters.solid_fuel("minecraft:blaze_rod", 400).superheated(true) // 过热燃料
+	steam_letters.fluid_fuel("steam_letters:superheated_steam", 300).superheated()
 })
 ```
+
+`.superheated(boolean?)` 可省略参数, 省略等价于 `false`. 直接写 `superheated: true` 于配置对象中亦可.
 
 对应的 json 结构:
 
@@ -122,11 +130,14 @@ ServerEvents.recipes((event) => {
 		}
 	],
 	"results": [],
-	"time": 200
+	"time": 200,
+	"superheated": true
 }
 ```
 
 物品标签将 `item` 替换为 `tag`, 值不带 `#`; 流体为 `{ "fluid": "minecraft:lava", "amount": 1000 }`, 流体标签替换为 `fluidTag`. `amount` 在代码内固定为 1000, 无需指定.
+
+`superheated` 仅在为 `true` 时写入 json, 取 `false` 或省略时该字段不会出现, 因此不标记过热的配方与旧版本完全一致.
 
 流体亦可通过 `FuelFluid.ofFluid(Fluid.of("minecraft:lava"))` 或 `FuelFluid.ofTag("forge:lava")` 显式构造.
 
