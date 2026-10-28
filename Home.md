@@ -4,10 +4,13 @@
 
 ## 文档
 
-- [KubeJS 集成](KubeJS) -- 以脚本注册蒸汽设备, 含操作步骤与完整示例
-- [KubeJS API 参考](KubeJS-API) -- 类型, 方法, 参数, 贴图与标签清单
-- [Java 集成](Java) -- 以 Java 接入蒸汽存储, 并行加工与热源, 含接口契约与示例
+- [KubeJS 集成](./kubejs/KubeJS.md) -- 以脚本注册蒸汽设备, 含操作步骤与完整示例
+- [KubeJS API 参考](./kubejs/KubeJS-API.md) -- 类型, 方法, 参数, 贴图与标签清单
+- [Java 集成](./java/Java.md) -- 以 Java 接入蒸汽存储, 并行加工与热源, 含接口契约与示例
 - [模组说明](https://github.com/Qi-Month/Create-Steam-Letters/blob/main/README.md) -- 内容概览, 安装, 配置项, Java 侧开发
+- [物品标签说明](./tags/ItemTags.md) -- 物品标签说明
+- [方块标签说明](./tags/BlockTags.md) -- 方块标签说明
+- [流体标签说明](./tags/FluidTags.md) -- 流体标签说明
 
 ## 入门
 
@@ -16,4 +19,4 @@
 3. 向燃烧室投入燃料
 4. 用传动轴连接引擎与飞轮
 
-关于设备无法启动, 贴图缺失, 配方不生效等问题, 见 [KubeJS 集成](KubeJS) 第 7 节; 其余问题见模组说明.
+关于设备无法启动, 贴图缺失, 配方不生效等问题, 见 [KubeJS 集成](./kubejs/KubeJS.md) 第 7 节; 其余问题见模组说明.
