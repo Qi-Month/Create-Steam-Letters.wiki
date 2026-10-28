@@ -156,8 +156,8 @@ ServerEvents.recipes((event) => {
 
 ```ts
 steam_letters: {
-	solid_fuel(fuel: InputItem_, time: number): Special.Recipes.SolidFuelSteamLetters
-	fluid_fuel(fuel: FuelFluid_, time: number): Special.Recipes.FluidFuelSteamLetters
+	solid_fuel(fuel: InputItem_, time: number, superheated: boolean?): Special.Recipes.SolidFuelSteamLetters
+	fluid_fuel(fuel: FuelFluid_, time: number, superheated: boolean?): Special.Recipes.FluidFuelSteamLetters
 }
 ```
 
