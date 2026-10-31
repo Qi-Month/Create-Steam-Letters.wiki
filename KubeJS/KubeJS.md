@@ -163,10 +163,11 @@ steam_letters: {
 
 固体燃料: 一个物品燃烧 `time` tick. 流体燃料: 一份固定 1000 mB, 开始燃烧时一次性扣除, 分摊到 `time` tick 内消耗, 数值越大燃烧时间越长. 同一物品或流体命中多条配方时, 取 `time` 最大的一条.
 
-两条返回值的配方均支持链式方法 `.superheated(boolean?)`, 省略参数等价于 `false`:
+两条返回值的配方均支持链式方法 `.superheated(boolean?)`, 省略参数等价于 `true`:
 
 ```js
-steam_letters.solid_fuel("minecraft:blaze_rod", 20 * 20).superheated(true)
+steam_letters.solid_fuel("minecraft:blaze_rod", 20 * 20)
+	.superheated()
 ```
 
 被标记为过热燃料的配方, 点燃后会使燃烧室进入过热状态, 并让上方锅炉改为生产过热蒸汽. 规则见 "蒸汽训练词" 的 "燃烧室与锅炉" 一节.
