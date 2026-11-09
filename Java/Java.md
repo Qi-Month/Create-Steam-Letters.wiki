@@ -211,10 +211,23 @@ IllegalStateException("Non-CreateLettersSteam blocks cannot be added to CreateLe
 `SteamEngineSpec` 与 `SteamEngineDriveSpec` 用 `IntSupplier` 与 `DoubleSupplier` 承载参数, 而不是裸数值. 原因是方块注册时配置文件尚未加载, 注册期只能保存取值方式.
 
 ```java
-SteamEngineSpec spec = SteamEngineSpec.of((builder) -> {
-		builder.capacity(() -> MyConfig.boilerCapacity.get())
-			.production(() -> MyConfig.boilerProduction.get());
-});
+SlApis.REGISTRATE.boiler("my_boiler", SteamBoilerBlock::new)
+	.capacity(() -> MyConfig.boilerCapacity.get())
+	.production(() -> MyConfig.boilerProduction.get());
+```
+
+`SlRegistrate` 继承 `CreateRegistrate` 并取代它作为唯一注册入口. 设备专属的注册方法把机制参数直接挂在注册链上,
+参数方法与 KubeJS 侧同名, 都不带 `set` 前缀; 具体方法清单以 `api/register/SlRegistrate` 为准.
+
+其中 `temperature(double)` 是可选的: 不调用时该设备的温度上限取配置项 `steam_burner.max_temperature`,
+调用时以注册期给定的值为准. 温度只被记录与显示, 不参与任何计算.
+
+飞轮没有机制参数, 材质与方块实体类型被打包进 `SteamFlywheelSpec`, 同样写在注册链上:
+
+```java
+SlApis.REGISTRATE.steamFlywheel("my_flywheel", SteamFlywheelBlock::new)
+	.material(SlApis.loadResource("bronze"))
+	.blockEntityType(SlBlockEntities.STEAM_FLYWHEEL::get);
 ```
 
 `ISteamEngineBlock` 由方块实现, 提供 `getEngineSpec()`. 参数挂在方块而非方块实体上, 因为同一个 `BlockEntityType` 会服务多个参数不同的方块.

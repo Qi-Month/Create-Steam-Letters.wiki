@@ -53,10 +53,11 @@ kubejs/assets/mypack/textures/block/steam/boiler/titanium/top.png
 - `.production(24)`: 每 tick 的蒸汽产量, 单位 mB/tick
 - `.capacity(16000)`: 内部罐容量, 单位 mB
 - `.maxHeat(100)`: 仅燃烧室, 最大供热量
+- `.temperature(10000)`: 仅燃烧室, 温度上限, 只影响护目镜显示的数值
 
 未指定的参数使用该设备的默认值, 因此需要默认值时删除对应行即可. 引擎的 `strength`, `speed`, `consumption` 及各自的默认值见 [API 参考](KubeJS-API#类型专属方法).
 
-参数为 0 不等同于未指定. 各设备对 0 的处理并不一致: 锅炉的 `capacity(0)` 使罐容量为 0, 设备无法工作; 燃烧室的 `maxHeat(0)` 则回退到默认值.
+参数为 0 不等同于未指定. 各设备对 0 的处理并不一致: 锅炉的 `capacity(0)` 使罐容量为 0, 设备无法工作; 燃烧室的 `maxHeat(0)` 则回退到默认值, `temperature(0)` 得到温度恒为 0 的燃烧室.
 
 ## 4. 五种类型的区别
 

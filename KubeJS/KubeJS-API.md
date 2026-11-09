@@ -41,13 +41,14 @@
 | ---------------- | ------- | ---------------------- |
 | `production(v)`  | mB/tick | 锅炉, 太阳能锅炉       |
 | `maxHeat(v)`     | 热量    | 固体燃烧室, 流体燃烧室 |
+| `temperature(v)` | 温度    | 固体燃烧室, 流体燃烧室 |
 | `strength(v)`    | SU      | 引擎 (飞轮同时使用)    |
 | `speed(v)`       | RPM     | 引擎                   |
 | `consumption(v)` | mB/tick | 引擎                   |
 
 引擎自预热第一 tick 起即以 `speed(v)` 指定的转速运行, 不随进度变化.
 
-关于 0: 各设备对 0 的处理不一致. 引擎的 `strength` / `speed` / `consumption` 为 0 或负数时回退到默认值, 燃烧室的 `maxHeat(0)` 同样回退默认; 锅炉的 `capacity(0)` 与 `production(0)` 则为实际值, 得到容量为 0, 不产出蒸汽的设备. 需要默认值时, 删除对应参数行.
+关于 0: 各设备对 0 的处理不一致. 引擎的 `strength` / `speed` / `consumption` 为 0 或负数时回退到默认值, 燃烧室的 `maxHeat(0)` 同样回退默认, `temperature(0)` 则为实际值, 得到温度恒为 0, 不再增长的燃烧室; 锅炉的 `capacity(0)` 与 `production(0)` 则为实际值, 得到容量为 0, 不产出蒸汽的设备. 需要默认值时, 删除对应参数行.
 
 ## 各族贴图清单
 
