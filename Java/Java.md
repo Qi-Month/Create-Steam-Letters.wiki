@@ -146,7 +146,7 @@ public class MySteamMachineBlockEntity extends SmartBlockEntity implements IStea
 }
 ```
 
-`FluidStack` 字段的持久化不在接口内, 按父类惯例写入 `saveAdditional` 与 `load`, 或 Create 的 `write` 与 `read`. 接口的 `getCapability` 默认实现同样不生效: 父类已是具体方法时, 接口默认值被忽略.
+`FluidStack` 字段的持久化不在接口内, 按父类惯例写入 `saveAdditional` 与 `load`, 或原版的 `write` 与 `read`. 接口的 `getCapability` 默认实现同样不生效: 父类已是具体方法时, 接口默认值被忽略.
 
 接口的参考实现为 `SteamSawBlockEntity`, 它只实现 `ISteamStorage`:
 
@@ -186,11 +186,12 @@ public void applyBasinRecipe() {
 
 `IHeatSource` 位于 `api.machine.heat`, 要求实现 `getHeat()`, `getMaxHeat()`, `isBurningFuel()`, 并自带 `getHeatRatio()` 默认实现.
 
-锅炉不通过能力通道读取热源, 只取正下方方块的方块实体并判断是否实现该接口 (`AbstractBoilerBlockEntity.java:127`). 因此:
+锅炉的热源判定有两条路径, 二者互不通用. 太阳能锅炉只取正下方方块的方块实体并判断是否实现 `IHeatSource` (`AbstractBoilerBlockEntity.java:127`); 蒸汽锅炉按结构宽度分流: 宽度 1 时同样只认正下方一台 `IHeatSource`, 宽度 2 及以上时不看该接口, 只统计结构正下方一层烈焰人燃烧室的燃烧状态 (`SteamBoilerBlockEntity.updateHeatLevel`). 因此:
 
-- 不需要注册任何能力, 方块实体实现接口即被识别
+- 不需要注册任何能力, 方块实体实现接口即被识别 (太阳能锅炉, 以及宽度 1 的蒸汽锅炉)
 - 只支持正下方一格位移, 不支持管道或任意距离
 - 热量刻度与 `getMaxHeat()` 一致, 返回值由实现方自行决定
+- 拼成多方块后自定义热源无法接入: 热源固定为烈焰人燃烧室, 超级燃烧状态计正分, 其余状态计负分
 
 参考实现为 `AbstractBurnerBlockEntity`, 它同时实现 `IHeatSource` 与 `IHaveGoggleInformation`.
 
@@ -202,9 +203,9 @@ public void applyBasinRecipe() {
 IllegalStateException("Non-CreateLettersSteam blocks cannot be added to CreateLettersSteam config.")
 ```
 
-需要应力参与机械动力应力网络时, 使用 Create 的 `BlockStressValues.IMPACTS` 与 `BlockStressValues.CAPACITIES` 注册提供者.
+需要应力参与机械动力应力网络时, 使用原版的 `BlockStressValues.IMPACTS` 与 `BlockStressValues.CAPACITIES` 注册提供者.
 
-本模组引擎的应力由方块注册参数决定, 不走 `server.toml` 中的 `stressValues`. 这一点同样适用于 KubeJS 注册的引擎, 详见 [KubeJS 集成](KubeJS).
+本模组引擎的应力由方块注册参数决定, 不走 `server.toml` 中的 `stressValues`. 这一点同样适用于 KubeJS 注册的引擎, 详见 [KubeJS 集成](../kubejs/KubeJS).
 
 ## 8. 让同一方块实体类型服务多个方块
 
@@ -245,7 +246,7 @@ SlApis.REGISTRATE.steamFlywheel("my_flywheel", SteamFlywheelBlock::new)
 
 ---
 
-相关页面: [KubeJS 集成](KubeJS), [KubeJS API 参考](KubeJS-API), [返回首页](Home).
+相关页面: [KubeJS 集成](../kubejs/KubeJS), [KubeJS API 参考](../kubejs/KubeJS-API), [返回首页](../Home).
 
 ## 附: 维护边界
 

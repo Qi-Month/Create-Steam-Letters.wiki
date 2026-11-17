@@ -24,7 +24,7 @@
 | ---------------------------- | ------------------------------------------------- |
 | `material(ResourceLocation)` | 决定模型与贴图目录. 默认 `steam_letters:bronze`   |
 | `model(ResourceLocation)`    | 完整模型路径. 未指定时由设备目录与材质推导        |
-| `capacity(int)`              | 内部罐容量, 单位 mB. 未指定时使用该设备的默认常量 |
+| `capacity(int)`              | 每方块槽容量, 单位 mB. 未指定时使用该设备的默认常量 |
 | `blockTag(tag)`              | 仅对方块添加标签                                  |
 | `itemTag(tag)`               | 仅对方块物品添加标签                              |
 | `tagBoth(tag)`               | 对方块与方块物品同时添加标签                      |
@@ -56,22 +56,23 @@
 
 | 族         | 生成的模型                              | 所需贴图                                                                                             |
 | ---------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 锅炉       | 1 个                                    | `block/steam/boiler/%s/side`, `/top`                                                                 |
+| 锅炉       | 1 个                                    | `block/steam/boiler/%s/side`, `/top`, 可选 `/connected`, `/connected_top`                            |
 | 燃烧室     | `<base>` 与 `<base>_lit`                | `block/steam/<solid_burner 或 fluid_burner>/%s/side`, `/top`, `/down`, `/off`, `/on`                 |
 | 太阳能锅炉 | 1 个, 内置造型                          | `block/steam/solar_boiler/%s/side`, `/top`, `/down`                                                  |
 | 引擎       | `<base>` 与 `<base>_item`               | `block/steam/casing/%s_casing`, `block/steam/engine/%s_cylinder`, `block/steam/metal_block/%s_block` |
 | 飞轮       | 外壳三种变体, 轮盘, 四个连接件, `_item` | `block/steam/flywheel/%s_wheel`, `block/steam/casing/%s_casing`, `block/steam/gearbox/%s_gearbox`    |
 
-两点说明:
+三点说明:
 
 - 锅炉底面固定使用模组自带的 `steam_letters:block/steam/down`, 无需提供 bottom 贴图
 - 燃烧室的 `off` 与 `on` 为正面贴图的两种状态, 对应方块状态的 `lit`
+- 连接纹理对所有材质生效: 贴图目录下同时提供 `connected` 与 `connected_top` 时按图集拼接, 缺任意一张则该材质改用单张侧面贴图平铺
 
 ## 生成的文件
 
 | 产物       | 规则                                                                                              |
 | ---------- | ------------------------------------------------------------------------------------------------- |
-| blockstate | 锅炉与太阳能为单一 variant; 燃烧室与引擎包含 `facing` 与 `lit`; 飞轮包含 `facing` 与 `connection` |
+| blockstate | 锅炉与太阳能为单一 variant, 锅炉展开 `bottom` / `shape` / `top` 全部状态; 燃烧室与引擎包含 `facing` 与 `lit`; 飞轮包含 `facing` 与 `connection` |
 | 物品模型   | 默认 parent 到方块模型; 引擎与飞轮使用独立的 `_item` 模型                                         |
 | 语言键     | `block.<id 命名空间>.<id 路径>`, 文本由路径按下划线拆词并首字母大写                               |
 
@@ -95,13 +96,13 @@
 
 ## 燃料配方
 
-两种类型均为 Create 的 processing recipe 格式, 键为 `fuel`、`time` 与可选的 `superheated`:
+两种类型的脚本参数依次为 `fuel`, `time` 与可选的 `superheated`:
 
 - `steam_letters:solid_fuel`: `fuel` 为物品或物品标签
 - `steam_letters:fluid_fuel`: `fuel` 为流体或流体标签
 - `superheated`: 布尔, 缺省 `false`. 为 `true` 时这份燃料被标记为过热燃料
 
-过热燃料点燃后, 燃烧室的热量上限提高并在到达原上限之前升得更快; 此时正上方的锅炉不再生产普通蒸汽, 改为生产过热蒸汽. 完整规则见 "蒸汽训练词" 的 "燃烧室与锅炉" 一节, 可调项见配置文件 `nebula/steam_letters/common.toml`.
+过热燃料点燃后, 燃烧室的热量上限提高并在到达原上限之前升得更快, 该状态即烈焰人燃烧室的超级燃烧. 蒸汽锅炉只统计正下方一层的烈焰人燃烧室, 超级燃烧的台数决定锅炉等级; 控制器装入过热蒸汽组件后, 只要存在至少一台超级燃烧的燃烧室便改产过热蒸汽. 完整规则见 "蒸汽训练词" 的 "燃烧室与锅炉" 一节, 可调项见配置文件 `nebula/steam_letters/common.toml`.
 
 脚本中的写法:
 
@@ -118,7 +119,7 @@ ServerEvents.recipes((event) => {
 })
 ```
 
-`.superheated(boolean?)` 可省略参数, 省略等价于 `false`. 直接写 `superheated: true` 于配置对象中亦可.
+`.superheated(boolean?)` 可省略参数, 省略等价于 `true`; 显式传入时按传入值写入. 插件写法与配方 JSON 的缺省值不同: JSON 中该字段缺省为 `false`.
 
 对应的 json 结构:
 
@@ -131,7 +132,7 @@ ServerEvents.recipes((event) => {
 		}
 	],
 	"results": [],
-	"time": 200,
+	"processingTime": 200,
 	"superheated": true
 }
 ```
@@ -139,6 +140,8 @@ ServerEvents.recipes((event) => {
 物品标签将 `item` 替换为 `tag`, 值不带 `#`; 流体为 `{ "fluid": "minecraft:lava", "amount": 1000 }`, 流体标签替换为 `fluidTag`. `amount` 在代码内固定为 1000, 无需指定.
 
 `superheated` 仅在为 `true` 时写入 json, 取 `false` 或省略时该字段不会出现, 因此不标记过热的配方与旧版本完全一致.
+
+时长键名随版本变化: 1.20.1 写作 `processingTime`, 1.21.1 写作 `processing_time`. 燃料配方的完整规则, 过热物品标签与 JEI 中的表现见 [燃料配方](../recipes/FuelRecipes).
 
 流体亦可通过 `FuelFluid.ofFluid(Fluid.of("minecraft:lava"))` 或 `FuelFluid.ofTag("forge:lava")` 显式构造.
 
@@ -241,4 +244,4 @@ class BoilerBuilder extends Internal.BoilerDeviceBuilder<Internal.SteamBoilerBlo
 
 </details>
 
-[返回首页](Home)
+[返回首页](../Home)

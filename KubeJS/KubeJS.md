@@ -35,23 +35,29 @@ StartupEvents.registry("block", (event) => {
 
 ## 2. 贴图
 
-KubeJS 只生成 json, png 需自行提供. 锅炉需要两张:
+KubeJS 只生成 json, png 需自行提供. 锅炉需要两张必需, 两张可选:
 
 ```
 kubejs/assets/mypack/textures/block/steam/boiler/titanium/side.png
 kubejs/assets/mypack/textures/block/steam/boiler/titanium/top.png
+kubejs/assets/mypack/textures/block/steam/boiler/titanium/connected.png
+kubejs/assets/mypack/textures/block/steam/boiler/titanium/connected_top.png
 ```
+
+后两张为连接纹理, 缺失时不套连接纹理, 与内置青铜锅炉一样拼接变化需要它们.
 
 路径中的 `mypack` 与 `titanium` 均来自 `material(...)`, 与方块 id 无关. 修改 material 后, 该路径随之变化.
 
 放置后按 F3 + T 重载资源, 无需重启游戏.
 
-底面使用模组自带贴图, 无需提供. 其余四类所需贴图较多, 完整清单见 [API 参考的贴图清单](KubeJS-API#各族贴图清单).
+底面使用模组自带贴图, 无需提供. 同时提供 `connected` 与 `connected_top` 时按连接纹理拼接, 缺任意一张则该材质改用单张侧面贴图平铺.
+
+其余四类所需贴图较多, 完整清单见 [API 参考的贴图清单](KubeJS-API#各族贴图清单).
 
 ## 3. 数值
 
-- `.production(24)`: 每 tick 的蒸汽产量, 单位 mB/tick
-- `.capacity(16000)`: 内部罐容量, 单位 mB
+- `.production(24)`: 每级每 tick 的蒸汽产量, 单位 mB/tick, 实际产量为等级与该值的乘积
+- `.capacity(16000)`: 每个锅炉方块的槽容量, 单位 mB, 水槽与蒸汽槽均为方块数与该值的乘积
 - `.maxHeat(100)`: 仅燃烧室, 最大供热量
 - `.temperature(10000)`: 仅燃烧室, 温度上限, 只影响护目镜显示的数值
 
@@ -61,9 +67,9 @@ kubejs/assets/mypack/textures/block/steam/boiler/titanium/top.png
 
 ## 4. 五种类型的区别
 
-- **锅炉**: 需要水与外部热量, 产出蒸汽. 热量由相邻的燃烧室提供
+- **锅炉**: 多方块结构, 底面为边长至少 2 的正方形, 方块可上下堆叠. 只统计正下方一层的烈焰人燃烧室, 产出蒸汽; 控制器装入过热蒸汽组件后改产过热蒸汽
 - **太阳能锅炉**: 不需要燃料与燃烧室, 白天自行产热, 产量较低
-- **固体燃烧室**: 燃烧物品类燃料, 向上方锅炉供热
+- **固体燃烧室**: 燃烧物品类燃料, 向上方供热
 - **流体燃烧室**: 燃烧流体类燃料, 作用同上
 - **引擎与飞轮**: 消耗蒸汽输出旋转动力. 引擎连接传动, 飞轮储存应力
 
@@ -175,11 +181,13 @@ steam_letters.solid_fuel("minecraft:blaze_rod", 20 * 20)
 
 修改配方无需重启游戏, 按 KubeJS 的重载流程处理.
 
+燃料配方的 JSON 结构, 过热物品标签与 JEI 中的表现见 [燃料配方](../recipes/FuelRecipes); 需要按物品或流体是否存在跳过整份配方时, 见 [配方条件](../recipes/RecipeConditions).
+
 ## 7. 常见问题
 
 - **显示为紫黑格**: 贴图路径使用的是材质`.material()`命名空间, 而非方块 id
 - **配置文件中没有这些设备**: 脚本设备不写入 toml, 数值由脚本决定
 
-完整方法列表与参数默认值见 [KubeJS API 参考](KubeJS-API). 以 Java 实现设备见 [Java 集成](Java).
+完整方法列表与参数默认值见 [KubeJS API 参考](KubeJS-API). 以 Java 实现设备见 [Java 集成](../java/Java).
 
-[返回首页](Home)
+[返回首页](../Home)
